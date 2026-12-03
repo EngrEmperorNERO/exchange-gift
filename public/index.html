@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Create a gift exchange, share private invitations, and pick a card to reveal your person. No accounts needed.">
+  <title>Little Secret — gift exchange</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🎁%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./"><span aria-hidden="true">✳</span> Little Secret</a><span class="header-note">A little mystery. A thoughtful gift.</span></header>
+  <main id="main">
+    <section id="organizer" class="organizer">
+      <div class="intro">
+        <span class="tag">For your favorite people</span>
+        <h1>Good gifts start<br>with a little secret.</h1>
+        <p>Bring your people together. Send everyone a private link. Let a card reveal who they’re gifting.</p>
+        <div class="card-art" aria-hidden="true"><div class="art-card art-back">✦</div><div class="art-card art-front"><span>Just for you</span><div class="gift-icon">🎁</div><span>A little surprise inside</span></div></div>
+        <p class="small">No accounts. No app downloads. Just a nice surprise.</p>
+      </div>
+      <div class="setup panel">
+        <h2>Make your exchange</h2><p class="muted">A few details, then you’re ready to share.</p>
+        <form id="create-form">
+          <label for="title">Exchange name</label><input id="title" maxlength="100" required placeholder="The Friday crew’s gift exchange">
+          <div class="form-row"><div><label for="budget">Gift budget <span>(optional)</span></label><input id="budget" maxlength="80" placeholder="e.g. ₱500"></div><div><label for="date">Exchange date <span>(optional)</span></label><input id="date" type="date"></div></div>
+          <label for="names">Who’s joining? <span id="count">0 people</span></label><textarea id="names" rows="6" required placeholder="Alex&#10;Jamie&#10;Sam&#10;Taylor" spellcheck="false"></textarea><p class="hint">One person per line. Add 3–100 people with unique names.</p>
+          <label for="note">A note for everyone <span>(optional)</span></label><textarea id="note" rows="2" maxlength="500" placeholder="Bring your wrapped gift and keep your person a secret."></textarea>
+          <p class="error" id="form-error" role="alert"></p>
+          <button class="primary full" id="create-button">Create private invitations</button>
+          <p class="hint centered">Everyone gives once and receives once. No self picks.</p>
+        </form>
+      </div>
+    </section>
+    <section id="results" class="results" hidden>
+      <span class="tag">Let the gifting begin</span><h1>Your secrets are ready.</h1><p>Send each person only the link beside their name.</p>
+      <div class="notice">Save your links before closing this page. They aren’t stored here. Anyone with a person’s link can see their match.</div>
+      <div id="local-warning" class="notice" hidden>These links point to a local preview. Deploy the app, then create your real exchange on its live address before sharing.</div>
+      <div class="toolbar"><button id="download" class="primary">Download invitation list</button><button id="new-exchange" class="secondary">Create another exchange</button></div>
+      <div id="invitation-list" class="panel invitation-list"></div>
+      <p class="small">Matches are randomized once when you create the exchange. Picking a card reveals that match; reopening a link won’t redraw it. Creating another exchange generates new matches.</p>
+    </section>
+    <section id="participant" class="participant" hidden>
+      <span class="tag" id="event-title"></span><h1 id="greeting"></h1><p id="pick-prompt">A little secret is waiting. Pick any card to meet your gift recipient.</p>
+      <div id="event-details" class="event-details"></div>
+      <div id="cards" class="cards"><button class="pick-card" aria-label="Pick the star card"><span>✦</span><b>A little secret</b><small>Pick this card</small></button><button class="pick-card" aria-label="Pick the gift card"><span>🎁</span><b>Something lovely</b><small>Pick this card</small></button><button class="pick-card" aria-label="Pick the heart card"><span>♡</span><b>Just for you</b><small>Pick this card</small></button></div>
+      <div id="reveal" class="reveal panel" aria-live="polite" hidden><p>You’re giving a gift to</p><h2 id="recipient"></h2><p>Keep it a secret. Make it thoughtful.</p><button id="hide-match" class="secondary">Hide name</button></div>
+      <p id="participant-note" class="participant-note"></p><p class="small">Your match is already reserved. Every card reveals the same person, and your link always brings you back to them.</p>
+    </section>
+    <section id="invalid" class="panel invalid" hidden><h1>This secret got lost.</h1><p id="link-error"></p><a class="button primary" href="./">Create an exchange</a></section>
+  </main>
+  <footer>Made for the joy of giving.<span>Keep your invitation link private.</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
